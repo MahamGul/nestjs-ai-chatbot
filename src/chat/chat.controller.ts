@@ -1,17 +1,15 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Controller, Post, Body } from '@nestjs/common';
+import { ApiBody } from '@nestjs/swagger';
 import { ChatService } from './chat.service';
+import { ChatDto } from './dto/chat.dto';
 
 @Controller('chat')
 export class ChatController {
   constructor(private readonly chatService: ChatService) {}
 
+  @ApiBody({ type: ChatDto })
   @Post()
-  async chat(@Body('message') message: string) {
-    const response = await this.chatService.chat(message);
-
-    return {
-      message,
-      response,
-    };
+  chat(@Body() body: ChatDto) {
+    return this.chatService.chat(body.message);
   }
 }
