@@ -25,6 +25,8 @@
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/swagger": "^11.4.6",
+    "@sentry/nestjs": "^10.69.0",
+    "dotenv": "^17.4.2",
     "groq-sdk": "^1.5.0",
     "reflect-metadata": "^0.2.2",
     "resend": "^6.18.1",
